@@ -1,8 +1,15 @@
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
-        for(int i=0;i<n;i++){
-           nums1[m+i]= nums2[i];
+        ArrayList<Integer> list = new ArrayList<>();
+        for(int i=0;i<m;i++){
+            list.add(nums1[i]);
         }
-        Arrays.sort(nums1);
+        for(int i=0;i<n;i++){
+            list.add(nums2[i]);
+        }
+        Collections.sort(list);
+        for(int i=0;i<list.size();i++){
+            nums1[i] = list.get(i);
+        }
     }
 }
